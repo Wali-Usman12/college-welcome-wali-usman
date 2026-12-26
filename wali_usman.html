@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green International University - Wali Usman (011)</title>
+  <style>
+    /* Basic reset so padding and borders stay inside element widths */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: #FFFFFF;
+      color: #30332C;
+      line-height: 1.6;
+    }
+
+    /* Top bar showing student details */
+    .student-bar {
+      background-color: #30332C;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 8px 16px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    /* Header with logo, university name, and navigation */
+    header {
+      background-color: #FFFFFF;
+      border-bottom: 3px solid #606C38;
+      padding: 20px 16px 14px 16px;
+      text-align: center;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-name {
+      font-size: 26px;
+      font-weight: bold;
+      color: #30332C;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 28px;
+      font-family: Arial, sans-serif;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #30332C;
+      font-weight: bold;
+      font-size: 15px;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      color: #606C38;
+      border-bottom: 2px solid #606C38;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Split two-column welcome section */
+    .welcome-section {
+      background-color: #F7F4EE;
+      border-bottom: 1px solid #C9B99A;
+      padding: 44px 0;
+    }
+
+    .welcome-grid {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .welcome-text {
+      flex: 1;
+    }
+
+    .welcome-text h1 {
+      font-size: 32px;
+      color: #30332C;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .welcome-text p {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 10px 18px;
+      border: 2px solid #606C38;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #606C38;
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: #4D572C;
+    }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: #30332C;
+      border-color: #30332C;
+    }
+
+    .btn-secondary:hover {
+      background-color: #C9B99A;
+    }
+
+    .explore-message {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background-color: #FFFFFF;
+      border-left: 4px solid #606C38;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      display: none;
+    }
+
+    .welcome-image {
+      flex: 1;
+    }
+
+    .welcome-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 4px solid #C9B99A;
+    }
+
+    /* Editorial two-column info section for About and Departments */
+    .info-section {
+      padding: 44px 0;
+      border-bottom: 1px solid #C9B99A;
+    }
+
+    .info-grid {
+      display: flex;
+      gap: 40px;
+    }
+
+    .info-col {
+      flex: 1;
+    }
+
+    .info-col h2 {
+      font-size: 22px;
+      color: #606C38;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #C9B99A;
+    }
+
+    .info-col p {
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .dept-list {
+      list-style: square;
+      padding-left: 20px;
+      font-size: 15px;
+    }
+
+    .dept-list li {
+      margin-bottom: 8px;
+    }
+
+    /* Student Registration Form section */
+    .form-section {
+      padding: 44px 0;
+      background-color: #FFFFFF;
+    }
+
+    .form-box {
+      max-width: 620px;
+      margin: 0 auto;
+      border: 2px solid #C9B99A;
+      padding: 28px;
+      background-color: #FDFCF9;
+    }
+
+    .form-box h2 {
+      font-size: 22px;
+      color: #30332C;
+      margin-bottom: 6px;
+    }
+
+    .form-subtitle {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #555A4E;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      font-family: Arial, sans-serif;
+    }
+
+    .form-group label.field-label {
+      display: block;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #9A988D;
+      font-size: 14px;
+      background-color: #FFFFFF;
+      color: #30332C;
+    }
+
+    .char-counter {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: #606C38;
+      font-weight: bold;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .radio-group label {
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .form-message {
+      margin-top: 14px;
+      padding: 10px 12px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      display: none;
+    }
+
+    .form-message.error {
+      background-color: #FDECEA;
+      border: 1px solid #B3261E;
+      color: #8C1D18;
+    }
+
+    .form-message.success {
+      background-color: #EDF4E8;
+      border: 1px solid #606C38;
+      color: #30332C;
+    }
+
+    /* Footer / Contact section */
+    footer {
+      background-color: #30332C;
+      color: #FFFFFF;
+      padding: 28px 20px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    footer p {
+      margin-bottom: 6px;
+    }
+
+    /* Mobile responsive rules */
+    @media (max-width: 768px) {
+      .welcome-grid,
+      .info-grid {
+        flex-direction: column;
+      }
+
+      .brand-name {
+        font-size: 21px;
+      }
+
+      .welcome-text h1 {
+        font-size: 26px;
+      }
+
+      nav ul {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Student Identity Bar -->
+  <div class="student-bar">
+    Student: <strong>Wali Usman</strong> | Roll Number: <strong>011</strong> | Department: <strong>BSITM</strong>
+  </div>
+
+  <!-- College Header and Navigation -->
+  <header id="home">
+    <div class="brand">
+      <!-- Simple University Crest Logo -->
+      <svg width="42" height="42" viewBox="0 0 64 64" aria-label="Green International University Logo">
+        <path d="M32 4 L56 14 V32 C56 46 44 56 32 60 C20 56 8 46 8 32 V14 Z" fill="#606C38" stroke="#30332C" stroke-width="3"/>
+        <text x="32" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="16" font-weight="bold">GIU</text>
+      </svg>
+      <span class="brand-name">Green International University</span>
+    </div>
+
+    <nav aria-label="Main Navigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Welcome / Hero Section -->
+  <section class="welcome-section" id="welcomeSection">
+    <div class="container">
+      <div class="welcome-grid">
+        <div class="welcome-text">
+          <h1 id="welcomeHeading">Welcome to Green International University</h1>
+          <p>
+            Discover a focused academic environment in the Department of BSITM.
+            We prepare students with practical knowledge in information technology,
+            management, and modern problem solving.
+          </p>
+          <div class="button-group">
+            <button type="button" class="btn btn-primary" id="exploreBtn">Explore More</button>
+            <button type="button" class="btn btn-secondary" id="colorBtn">Change Background Color</button>
+          </div>
+          <div class="explore-message" id="exploreMessage">
+            Welcome to Green International University! Admissions for the BSITM program are open for the upcoming semester.
+          </div>
+        </div>
+
+        <div class="welcome-image">
+          <img src="campus.jpg" alt="Green International University Campus Building">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About and Departments Section -->
+  <section class="info-section">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-col" id="about">
+          <h2>About Our University</h2>
+          <p>
+            Green International University provides quality higher education with
+            a strong focus on discipline, research, and career readiness.
+          </p>
+          <p>
+            The BSITM department combines business fundamentals with information
+            technology skills so graduates are ready for both technical and management roles.
+          </p>
+        </div>
+
+        <div class="info-col" id="departments">
+          <h2>Academic Departments</h2>
+          <ul class="dept-list">
+            <li><strong>BSITM</strong> &mdash; Bachelor of Science in Information Technology &amp; Management</li>
+            <li><strong>BSCS</strong> &mdash; Bachelor of Science in Computer Science</li>
+            <li><strong>BBA</strong> &mdash; Bachelor of Business Administration</li>
+            <li><strong>BSSE</strong> &mdash; Bachelor of Science in Software Engineering</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Registration Form Section -->
+  <section class="form-section" id="register">
+    <div class="container">
+      <div class="form-box">
+        <h2>Student Registration Form</h2>
+        <p class="form-subtitle">Complete the form below to register for campus orientation.</p>
+
+        <form id="registrationForm" novalidate>
+          <div class="form-group">
+            <label class="field-label" for="studentName">Student Name</label>
+            <input type="text" id="studentName" name="studentName" placeholder="Enter your full name" required>
+            <span class="char-counter" id="charCount">Characters entered: 0</span>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="studentEmail">Email Address</label>
+            <input type="email" id="studentEmail" name="studentEmail" placeholder="example@giu.edu.pk" required>
+          </div>
+
+          <div class="form-group">
+            <span class="field-label">Gender</span>
+            <div class="radio-group">
+              <label><input type="radio" name="gender" value="Male"> Male</label>
+              <label><input type="radio" name="gender" value="Female"> Female</label>
+              <label><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="department">Department</label>
+            <select id="department" name="department" required>
+              <option value="">-- Select Department --</option>
+              <option value="BSITM">BSITM</option>
+              <option value="BSCS">BSCS</option>
+              <option value="BBA">BBA</option>
+              <option value="BSSE">BSSE</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Submit Registration</button>
+
+          <div class="form-message" id="formMessage"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Footer -->
+  <footer id="contact">
+    <p><strong>Green International University</strong> &mdash; Department of BSITM</p>
+    <p>Contact: admissions@giu.edu.pk | Campus Road, Lahore</p>
+    <p>Prepared by: Wali Usman | Roll Number: 011 | Department: BSITM</p>
+  </footer>
+
+  <script>
+    // 1. Click Event: Show welcome message when "Explore More" is clicked
+    var exploreBtn = document.getElementById("exploreBtn");
+    var exploreMessage = document.getElementById("exploreMessage");
+
+    exploreBtn.addEventListener("click", function () {
+      if (exploreMessage.style.display === "block") {
+        exploreMessage.style.display = "none";
+      } else {
+        exploreMessage.style.display = "block";
+      }
+    });
+
+    // 2. Button Interaction: Change welcome section background color when clicked
+    var colorBtn = document.getElementById("colorBtn");
+    var welcomeSection = document.getElementById("welcomeSection");
+    var bgColors = ["#F7F4EE", "#C9B99A", "#E6EBD8"];
+    var currentColorIndex = 0;
+
+    colorBtn.addEventListener("click", function () {
+      currentColorIndex = (currentColorIndex + 1) % bgColors.length;
+      welcomeSection.style.backgroundColor = bgColors[currentColorIndex];
+    });
+
+    // 3. Mouseover Event & 4. Mouseout Event on the welcome heading
+    var welcomeHeading = document.getElementById("welcomeHeading");
+    var originalHeadingColor = "#30332C";
+
+    welcomeHeading.addEventListener("mouseover", function () {
+      welcomeHeading.style.color = "#606C38";
+    });
+
+    welcomeHeading.addEventListener("mouseout", function () {
+      welcomeHeading.style.color = originalHeadingColor;
+    });
+
+    // 5. Blur Event & 6. Input Event on the Student Name field
+    var studentNameInput = document.getElementById("studentName");
+    var charCountText = document.getElementById("charCount");
+
+    // Input Event: Count characters while typing
+    studentNameInput.addEventListener("input", function () {
+      var length = studentNameInput.value.length;
+      charCountText.textContent = "Characters entered: " + length;
+    });
+
+    // Blur Event: Show alert with entered name when leaving the field
+    studentNameInput.addEventListener("blur", function () {
+      var enteredName = studentNameInput.value.trim();
+      if (enteredName !== "") {
+        alert("Hello, " + enteredName + "! Please complete the remaining fields.");
+      }
+    });
+
+    // 7. Submit Event: Validate form fields before submission
+    var registrationForm = document.getElementById("registrationForm");
+    var formMessage = document.getElementById("formMessage");
+
+    registrationForm.addEventListener("submit", function (event) {
+      // Stop the page from reloading
+      event.preventDefault();
+
+      var nameValue = studentNameInput.value.trim();
+      var emailValue = document.getElementById("studentEmail").value.trim();
+      var departmentValue = document.getElementById("department").value;
+      var genderSelected = document.querySelector('input[name="gender"]:checked');
+
+      // Check if any required field is empty
+      if (nameValue === "" || emailValue === "" || !genderSelected || departmentValue === "") {
+        formMessage.textContent = "Error: Please fill in your name, email, gender, and department before submitting.";
+        formMessage.className = "form-message error";
+        formMessage.style.display = "block";
+        return;
+      }
+
+      // Simple email check
+      if (emailValue.indexOf("@") === -1 || emailValue.indexOf(".") === -1) {
+        formMessage.textContent = "Error: Please enter a valid email address.";
+        formMessage.className = "form-message error";
+        formMessage.style.display = "block";
+        return;
+      }
+
+      // Show success message if all fields are valid
+      formMessage.textContent = "Success! Thank you, " + nameValue + ". Your registration for " + departmentValue + " has been received.";
+      formMessage.className = "form-message success";
+      formMessage.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
